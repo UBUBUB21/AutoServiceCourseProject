@@ -1,0 +1,129 @@
+﻿@model IEnumerable<AutoService.Models.Order>
+
+@{
+    ViewData["Title"] = "Статистика";
+}
+
+<h1 class="mb-4">Статистика автосервиса</h1>
+
+<!-- Карточки с общей статистикой -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+                <div class="display-4">@ViewBag.TotalClients</div>
+                <h5 class="card-title">Клиентов</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <div class="display-4">@ViewBag.TotalCars</div>
+                <h5 class="card-title">Автомобилей</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-info text-white">
+            <div class="card-body">
+                <div class="display-4">@ViewBag.TotalServices</div>
+                <h5 class="card-title">Услуг</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-warning text-dark">
+            <div class="card-body">
+                <div class="display-4">@ViewBag.TotalOrders</div>
+                <h5 class="card-title">Заказов</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Выручка и статусы заказов -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card text-center bg-danger text-white">
+            <div class="card-body">
+                <div class="display-4">@ViewBag.TotalRevenue.ToString("N0") ₽</div>
+                <h5 class="card-title">Общая выручка</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Статусы заказов</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-3">
+                        <div class="fs-2 fw-bold text-primary">@ViewBag.NewOrders</div>
+                        <small>Новые</small>
+                    </div>
+                    <div class="col-3">
+                        <div class="fs-2 fw-bold text-warning">@ViewBag.InProgressOrders</div>
+                        <small>В работе</small>
+                    </div>
+                    <div class="col-3">
+                        <div class="fs-2 fw-bold text-success">@ViewBag.CompletedOrders</div>
+                        <small>Выполнены</small>
+                    </div>
+                    <div class="col-3">
+                        <div class="fs-2 fw-bold text-danger">@ViewBag.CancelledOrders</div>
+                        <small>Отменены</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Последние заказы -->
+<div class="card">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Последние 5 заказов</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Клиент</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@(order.Client?.FullName ?? "—")</td>
+                        <td>@order.CreatedAt.AddHours(3).ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            @if (order.Status == AutoService.Models.OrderStatus.New)
+                            {
+                                <span class="badge bg-primary">Новый</span>
+                            }
+                            else if (order.Status == AutoService.Models.OrderStatus.InProgress)
+                            {
+                                <span class="badge bg-warning">В работе</span>
+                            }
+                            else if (order.Status == AutoService.Models.OrderStatus.Completed)
+                            {
+                                <span class="badge bg-success">Выполнен</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Отменён</span>
+                            }
+                        </td>
+                        <td>@order.TotalAmount.ToString("N2") ₽</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

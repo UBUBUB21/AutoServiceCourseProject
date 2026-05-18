@@ -1,0 +1,69 @@
+@model IEnumerable<AutoService.Models.Order>
+
+@{
+    ViewData["Title"] = "Заказы";
+}
+
+<h1>Заказы</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Создать заказ</a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Клиент</th>
+                <th>Дата создания</th>
+                <th>Услуги</th>
+                <th>Статус</th>
+                <th>Сумма</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(item.Client?.FullName ?? "—")</td>
+                    <td>@item.CreatedAt.AddHours(3).ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @if (item.OrderServices != null && item.OrderServices.Any())
+                        {
+                            @string.Join(", ", item.OrderServices.Select(os => os.Service?.Name))
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.Status == AutoService.Models.OrderStatus.New)
+                        {
+                            <span class="badge bg-primary">Новый</span>
+                        }
+                        else if (item.Status == AutoService.Models.OrderStatus.InProgress)
+                        {
+                            <span class="badge bg-warning">В работе</span>
+                        }
+                        else if (item.Status == AutoService.Models.OrderStatus.Completed)
+                        {
+                            <span class="badge bg-success">Выполнен</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Отменён</span>
+                        }
+                    </td>
+                    <td>@item.TotalAmount.ToString("N2") ₽</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Ред.</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Дет.</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Уд.</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

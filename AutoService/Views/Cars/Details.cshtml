@@ -1,0 +1,37 @@
+@model AutoService.Models.Car
+
+@{
+    ViewData["Title"] = "Детали автомобиля";
+}
+
+<h1>Детали автомобиля</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Марка</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Brand)</dd>
+
+        <dt class="col-sm-2">Модель</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Model)</dd>
+
+        <dt class="col-sm-2">Год выпуска</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Year)</dd>
+
+        <dt class="col-sm-2">Госномер</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.LicensePlate)</dd>
+
+        <dt class="col-sm-2">VIN номер</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Vin)</dd>
+
+        <dt class="col-sm-2">Цвет</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Color)</dd>
+
+        <dt class="col-sm-2">Объём двигателя (см³)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.EngineVolume)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Редактировать</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+</div>

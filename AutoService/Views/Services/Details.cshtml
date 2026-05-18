@@ -1,0 +1,28 @@
+@model AutoService.Models.Service
+
+@{
+    ViewData["Title"] = "Детали услуги";
+}
+
+<h1>Детали услуги</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Название</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Name)</dd>
+
+        <dt class="col-sm-2">Описание</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Description)</dd>
+
+        <dt class="col-sm-2">Цена</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Price) ₽</dd>
+
+        <dt class="col-sm-2">Длительность</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.DurationMinutes) мин</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Редактировать</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+</div>

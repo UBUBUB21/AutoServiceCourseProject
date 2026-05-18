@@ -1,0 +1,174 @@
+﻿@{
+    ViewData["Title"] = "Панель управления";
+}
+
+<div class="home-layout">
+
+    <!-- ЛЕВАЯ БОКОВАЯ ФОТО -->
+    <div class="side-image left-image"></div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="home-content">
+
+        <!-- HERO БАННЕР -->
+        <div class="hero-banner">
+            <div class="hero-overlay">
+                <div>
+                    <h1>Панель управления</h1>
+                    <p>
+                        Управление клиентами, автомобилями,
+                        услугами и заказами
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЫСТРЫЙ ДОСТУП -->
+        <div class="container mt-5">
+
+            <h2 class="text-center mb-4">Быстрый доступ</h2>
+
+            <div class="row g-4">
+
+                <!-- КЛИЕНТЫ -->
+                <div class="col-md-4">
+                    <a asp-controller="Clients"
+                       asp-action="Index"
+                       style="text-decoration: none;">
+
+                        <div class="card text-center h-100 shadow-sm border-0">
+                            <div class="card-body py-4">
+
+                                <div class="display-1 mb-3">👥</div>
+
+                                <h3>Клиенты</h3>
+
+                                <p>
+                                    Добавление, редактирование,
+                                    удаление клиентов
+                                </p>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- АВТОМОБИЛИ -->
+                <div class="col-md-4">
+                    <a asp-controller="Cars"
+                       asp-action="Index"
+                       style="text-decoration: none;">
+
+                        <div class="card text-center h-100 shadow-sm border-0">
+                            <div class="card-body py-4">
+
+                                <div class="display-1 mb-3">🚗</div>
+
+                                <h3>Автомобили</h3>
+
+                                <p>
+                                    Управление автомобилями клиентов
+                                </p>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- УСЛУГИ -->
+                <div class="col-md-4">
+                    <a asp-controller="Services"
+                       asp-action="Index"
+                       style="text-decoration: none;">
+
+                        <div class="card text-center h-100 shadow-sm border-0">
+                            <div class="card-body py-4">
+
+                                <div class="display-1 mb-3">🔧</div>
+
+                                <h3>Услуги</h3>
+
+                                <p>
+                                    Список и настройка услуг автосервиса
+                                </p>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- ЗАПЧАСТИ -->
+                <div class="col-md-4">
+                    <a asp-controller="SpareParts"
+                       asp-action="Index"
+                       style="text-decoration: none;">
+
+                        <div class="card text-center h-100 shadow-sm border-0">
+                            <div class="card-body py-4">
+
+                                <div class="display-1 mb-3">🔩</div>
+
+                                <h3>Запчасти</h3>
+
+                                <p>
+                                    Управление складом запчастей
+                                </p>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- ЗАКАЗЫ -->
+                <div class="col-md-4">
+                    <a asp-controller="Orders"
+                       asp-action="Index"
+                       style="text-decoration: none;">
+
+                        <div class="card text-center h-100 shadow-sm border-0">
+                            <div class="card-body py-4">
+
+                                <div class="display-1 mb-3">📋</div>
+
+                                <h3>Заказы</h3>
+
+                                <p>
+                                    Управление заказами на ремонт
+                                </p>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- СТАТИСТИКА -->
+                <div class="col-md-4">
+                    <a asp-controller="Statistics"
+                       asp-action="Index"
+                       style="text-decoration: none;">
+
+                        <div class="card text-center h-100 shadow-sm border-0">
+                            <div class="card-body py-4">
+
+                                <div class="display-1 mb-3">📊</div>
+
+                                <h3>Статистика</h3>
+
+                                <p>
+                                    Отчёты и аналитика работы сервиса
+                                </p>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ПРАВАЯ БОКОВАЯ ФОТО -->
+    <div class="side-image right-image"></div>
+
+</div>

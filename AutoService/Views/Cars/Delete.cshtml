@@ -1,0 +1,37 @@
+@model AutoService.Models.Car
+
+@{
+    ViewData["Title"] = "Удаление автомобиля";
+}
+
+<h1>Удаление автомобиля</h1>
+
+<div class="alert alert-danger">
+    <h3>Вы уверены, что хотите удалить этот автомобиль?</h3>
+</div>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Марка</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Brand)</dd>
+
+        <dt class="col-sm-2">Модель</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Model)</dd>
+
+        <dt class="col-sm-2">Год выпуска</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Year)</dd>
+
+        <dt class="col-sm-2">Госномер</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.LicensePlate)</dd>
+
+        <dt class="col-sm-2">Цвет</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Color)</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Удалить" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+    </form>
+</div>

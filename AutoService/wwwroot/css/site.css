@@ -1,0 +1,301 @@
+/* Глобальные стили для тёмной темы */
+html, body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Навигационная панель */
+.navbar {
+    background-color: #1e1e1e !important;
+    border-bottom: 1px solid #333 !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: #b0b0b0 !important;
+    transition: color 0.2s;
+}
+
+    .nav-link:hover {
+        color: #4a9eff !important;
+    }
+
+    .nav-link.active {
+        color: #4a9eff !important;
+        font-weight: 700;
+    }
+
+/* Карточки */
+.card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+.card-title {
+    color: #ffffff;
+}
+
+.card-text {
+    color: #a0a0a0;
+}
+
+/* Таблицы */
+.table {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border-color: #333;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #252525;
+}
+
+.table thead th {
+    background-color: #0d0d0d;
+    color: #4a9eff;
+    border-bottom: 2px solid #4a9eff;
+}
+
+/* Формы */
+.form-control, select, textarea {
+    background-color: #2d2d2d;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+    .form-control:focus, select:focus, textarea:focus {
+        background-color: #353535;
+        border-color: #4a9eff;
+        color: #ffffff;
+        box-shadow: none;
+    }
+
+label {
+    color: #b0b0b0;
+    font-weight: 500;
+}
+
+/* Кнопки */
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd, #0a58ca);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #0b5ed7, #084298);
+        transform: scale(1.02);
+    }
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+}
+
+    .btn-secondary:hover {
+        background: linear-gradient(135deg, #5a6268, #4e555b);
+    }
+
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    color: #1e1e1e;
+}
+
+.btn-info {
+    background-color: #0dcaf0;
+    border: none;
+    color: #1e1e1e;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+/* Футер */
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    background-color: #0d0d0d;
+    color: #808080;
+    padding: 15px 0;
+    border-top: 1px solid #333;
+    margin-top: auto;
+}
+
+    footer a {
+        color: #4a9eff;
+        text-decoration: none;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+/* Сообщения об ошибках и успехе */
+.alert-danger {
+    background-color: #2d1a1a;
+    border-color: #dc3545;
+    color: #ffa0a0;
+}
+
+.alert-success {
+    background-color: #1a2d1a;
+    border-color: #28a745;
+    color: #a0ffa0;
+}
+
+.alert-info {
+    background-color: #1a2d3d;
+    border-color: #0dcaf0;
+    color: #a0d0ff;
+}
+
+/* =========================================
+   БОКОВЫЕ AUTOMOTIVE ИЗОБРАЖЕНИЯ
+========================================= */
+
+.home-layout {
+    width: 100%;
+}
+
+.home-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 15px;
+}
+
+.side-image {
+    position: fixed;
+    top: 56px;
+    bottom: 0;
+    width: clamp(220px, 20vw, 420px);
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.72;
+    filter: brightness(0.62) contrast(1.08);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.left-image {
+    left: 0;
+    background-image: url('/images/left-photo.jpg');
+    background-position: 60% center;
+}
+
+.right-image {
+    right: 0;
+    background-image: url('/images/right-photo.jpg');
+    background-position: 40% center;
+}
+
+.side-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.left-image::after {
+    background: linear-gradient( to right, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 45%, rgba(18,18,18,1) 100% );
+}
+
+.right-image::after {
+    background: linear-gradient( to left, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 45%, rgba(18,18,18,1) 100% );
+}
+
+@media (max-width: 1600px) {
+    .side-image {
+        width: clamp(170px, 16vw, 280px);
+        opacity: 0.55;
+    }
+
+    .home-content {
+        max-width: 1050px;
+    }
+}
+
+@media (max-width: 1250px) {
+    .side-image {
+        display: none;
+    }
+
+    .home-content {
+        max-width: 100%;
+    }
+}
+.card {
+    background: rgba(18,18,18,0.72);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.04);
+}
+/* Стили для таблиц в тёмной теме — делаем текст видимым */
+.table td, .table th {
+    color: #e0e0e0 !important;
+}
+
+.table a {
+    color: #4a9eff !important;
+}
+
+    .table a:hover {
+        color: #6db3ff !important;
+    }
+
+/* Для всех полей ввода */
+input, textarea, select {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #444 !important;
+}
+
+    input::placeholder, textarea::placeholder {
+        color: #888 !important;
+    }
+
+/* Для ссылок в таблице действий */
+.btn-sm {
+    color: #e0e0e0 !important;
+}
+
+    .btn-sm.btn-warning {
+        color: #1e1e1e !important;
+    }
+
+    .btn-sm.btn-info {
+        color: #1e1e1e !important;
+    }

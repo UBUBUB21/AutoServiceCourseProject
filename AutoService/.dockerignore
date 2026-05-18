@@ -1,0 +1,55 @@
+﻿# Папки с бинарниками и объектниками
+bin/
+obj/
+out/
+publish/
+
+# Папки с пользовательскими настройками
+.vs/
+.vscode/
+.idea/
+
+# Файлы Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker файлы (чтобы не копировать самих себя)
+Dockerfile
+.dockerignore
+docker-compose*.yml
+docker-compose*.yaml
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+*.cache
+*.user
+*.suo
+
+# Файлы конфигурации для отладки
+appsettings.Development.json
+appsettings.*.local.json
+
+# Документация
+README.md
+LICENSE
+*.md
+
+# Проектные файлы Visual Studio
+*.csproj.user
+*.sln.docstates
+
+# Файлы развёртывания
+*.pubxml
+*.publishproj
+
+# Архивированные файлы
+*.zip
+*.7z
+*.rar
+
+# Тесты (если будут)
+*Tests/
+*Test/

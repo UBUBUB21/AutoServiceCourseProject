@@ -1,0 +1,47 @@
+@model IEnumerable<AutoService.Models.Car>
+
+@{
+    ViewData["Title"] = "Автомобили";
+}
+
+<h1>Автомобили</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Добавить автомобиль</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Владелец</th>
+            <th>Марка</th>
+            <th>Модель</th>
+            <th>Год</th>
+            <th>Госномер</th>
+            <th>VIN</th>
+            <th>Цвет</th>
+            <th>Объём двигателя</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(item.Client?.FullName ?? "—")</td>
+                <td>@Html.DisplayFor(modelItem => item.Brand)</td>
+                <td>@Html.DisplayFor(modelItem => item.Model)</td>
+                <td>@Html.DisplayFor(modelItem => item.Year)</td>
+                <td>@Html.DisplayFor(modelItem => item.LicensePlate)</td>
+                <td>@Html.DisplayFor(modelItem => item.Vin)</td>
+                <td>@Html.DisplayFor(modelItem => item.Color)</td>
+                <td>@Html.DisplayFor(modelItem => item.EngineVolume)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Ред.</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Дет.</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Уд.</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

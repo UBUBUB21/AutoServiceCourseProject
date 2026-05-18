@@ -1,0 +1,48 @@
+﻿name: autoservice
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: autoservice-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: AutoServiceDB
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Cancer2025767!
+    ports:
+      - "8015:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d AutoServiceDB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - autoservice-net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autoservice-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=AutoServiceDB;Username=postgres;Password=Cancer2025767!"
+    ports:
+      - "8080:8080"
+    networks:
+      - autoservice-net
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  autoservice-net:
+    driver: bridge

@@ -1,0 +1,34 @@
+@model AutoService.Models.SpareParts
+
+@{
+    ViewData["Title"] = "Удаление запчасти";
+}
+
+<h1>Удаление запчасти</h1>
+
+<div class="alert alert-danger">
+    <h3>Вы уверены, что хотите удалить эту запчасть?</h3>
+</div>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Название</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Name)</dd>
+
+        <dt class="col-sm-2">Артикул</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Article)</dd>
+
+        <dt class="col-sm-2">Цена</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Price) ₽</dd>
+
+        <dt class="col-sm-2">На складе</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Stock) шт</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Удалить" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+    </form>
+</div>
