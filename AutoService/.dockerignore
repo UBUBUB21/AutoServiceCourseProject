@@ -20,13 +20,6 @@ Dockerfile
 docker-compose*.yml
 docker-compose*.yaml
 
-# Логи и временные файлы
-*.log
-*.tmp
-*.temp
-*.cache
-*.user
-*.suo
 
 # Файлы конфигурации для отладки
 appsettings.Development.json
@@ -40,15 +33,6 @@ LICENSE
 # Проектные файлы Visual Studio
 *.csproj.user
 *.sln.docstates
-
-# Файлы развёртывания
-*.pubxml
-*.publishproj
-
-# Архивированные файлы
-*.zip
-*.7z
-*.rar
 
 # Тесты (если будут)
 *Tests/

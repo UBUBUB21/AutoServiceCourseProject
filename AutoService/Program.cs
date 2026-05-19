@@ -29,7 +29,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// ЗАПУСК СИДЕРА - оберните в try-catch и проверьте
+// ЗАПУСК СИДЕРА
 try
 {
     using (var scope = app.Services.CreateScope())
@@ -37,10 +37,8 @@ try
         var context = scope.ServiceProvider.GetRequiredService<AutoServiceContext>();
         await context.Database.MigrateAsync();
 
-        // Проверяем, есть ли данные
         if (!await context.Clients.AnyAsync())
         {
-            // Вызываем сидер напрямую, без лишних миграций
             var clients = new List<Clients>
             {
                 new Clients { FullName = "Иван Петров", Phone = "+7-999-123-45-67", Email = "ivan@example.com", Address = "Москва, ул. Ленина 1", RegisteredAt = DateTime.UtcNow },
